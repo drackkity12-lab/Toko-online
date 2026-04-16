@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIRVEN - Define Your Presence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{background:#0a0a0a;color:white;overflow-x:hidden;}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1500&q=80') center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+animation:fadeIn 2s ease;
+}
+
+.hero h1{font-size:52px;}
+.hero p{opacity:0.85;margin:15px 0;}
+
+.btn{
+padding:12px 30px;
+background:gold;
+border:none;
+cursor:pointer;
+transition:0.3s;
+font-weight:600;
+}
+
+.btn:hover{
+box-shadow:0 0 20px gold;
+transform:scale(1.05);
+}
+
+/* PRODUCTS */
+.products{
+padding:80px 20px;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(255,215,0,0.4);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+/* EXPERIENCE */
+.experience{
+padding:80px 20px;
+text-align:center;
+}
+
+.exp-img{
+width:100%;
+max-width:650px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 0 30px rgba(255,215,0,0.25);
+}
+
+footer{
+padding:20px;
+text-align:center;
+opacity:0.6;
+margin-top:50px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>Smell Like Power</h1>
+<p>Wangi yang mencerminkan siapa dirimu sebenarnya</p>
+<button class="btn" onclick="scrollToProducts()">Shop Now</button>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+<h2>Our Collection</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=80">
+<h3>MIRVEN SIGNATURE</h3>
+<p>Luxury personal edition</p>
+<p>Rp299.000</p>
+<button class="btn" onclick="order('SIGNATURE')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80">
+<h3>MIRVEN AURA</h3>
+<p>Misterius & confident vibe</p>
+<p>Rp319.000</p>
+<button class="btn" onclick="order('AURA')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80">
+<h3>MIRVEN NOCTURNE</h3>
+<p>Dark luxury masculine scent</p>
+<p>Rp339.000</p>
+<button class="btn" onclick="order('NOCTURNE')">Order</button>
+</div>
+
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+<h2>Ini bukan sekadar parfum</h2>
+<p>Ini identitas.</p>
+
+<img class="exp-img" src="https://images.unsplash.com/photo-1520975922323-9d5e3e3f6a6c?auto=format&fit=crop&w=1200&q=80">
+</section>
+
+<!-- CTA -->
+<section class="products">
+<h2>Upgrade diri lo sekarang</h2>
+<button class="btn" onclick="order('ALL')">Order via WhatsApp</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>Instagram: @Simplestudio</p>
+<p>Email: drackkity12@gmail.com</p>
+<p>© MIRVEN</p>
+</footer>
+
+<script>
+function scrollToProducts(){
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function order(product){
+let code = "MRV" + Math.floor(Math.random()*10000);
+let msg = `Halo, saya mau order MIRVEN ${product} (Kode: ${code})`;
+let url = `https://wa.me/6285894961497?text=${encodeURIComponent(msg)}`;
+window.open(url,'_blank');
+}
+</script>
+
+</body>
+  </html>
